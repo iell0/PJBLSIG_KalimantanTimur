@@ -189,9 +189,9 @@
       if (!KW.layerSlopeTiles) {
         KW.layerSlopeTiles = L.tileLayer(cfg.url, {
           pane: paneName || 'overlayPane',
-          minZoom: cfg.minZoom || 5,
-          maxZoom: cfg.maxZoom || 16,
-          minNativeZoom: 12,
+          minZoom: cfg.minZoom || 8,
+          maxZoom: cfg.maxZoom || 12,
+          minNativeZoom: 8,
           maxNativeZoom: 12,
           tms: false,
           opacity: cfg.opacity,
