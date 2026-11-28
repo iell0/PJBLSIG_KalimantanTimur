@@ -95,8 +95,8 @@ window.KARHUTLA_CONFIG = {
       aktif: true,
       nama: 'Kemiringan Lereng (XYZ Tiles)',
       url: 'data/slope_tiles/{z}/{x}/{y}.png',
-      minZoom: 5,
-      maxZoom: 16,
+      minZoom: 8,
+      maxZoom: 14,
       opacity: 0.75,
       attribution: 'Slope Map'}
   },
