@@ -85,6 +85,8 @@ window.KARHUTLA_CONFIG = {
     kerapatan_kde:  { label: 'Kerapatan titik api (file KDE)', jenis: 'raster', file: 'data/KDE_fix.tif' },
     fasilitas:      { label: 'Permukiman & fasilitas', jenis: 'titik', file: 'data/dampak_fasilitas.geojson' },
     penduduk:       { label: 'Jumlah penduduk per piksel (mis. WorldPop)', jenis: 'raster', file: null, satuan: 'jiwa' },
+    gambut_dampak:  { label: 'Sebaran gambut/KHG untuk analisis dampak (poligon)', jenis: 'vektor', file: null, field: 'auto' },
+    hutan_dampak:   { label: 'Kawasan hutan per fungsi untuk analisis dampak (poligon)', jenis: 'vektor', file: null, field: 'auto' },
     model_poligon:  { label: 'Model bahaya versi poligon (lama)', jenis: 'vektor', file: 'data/model_bahaya_api.geojson' }
   },
 
