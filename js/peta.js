@@ -107,7 +107,6 @@
     { id: 'm_indeks', grup: 'model', nama: 'Indeks bahaya kontinu (1–5)', khusus: 'indeks' },
     { id: 'm_kerapatan', grup: 'model', nama: 'Kerapatan titik api (periode tampilan)', khusus: 'kerapatanTampil' },
     { id: 'm_frp', grup: 'model', nama: 'Distribusi FRP (total per sel)', khusus: 'frp' },
-    { id: 'm_poligon', grup: 'model', nama: 'Model bahaya versi poligon (berkas kelompok)', slot: 'model_poligon', khusus: 'poligonLama' },
     { id: 'd_gambut', grup: 'dampak', nama: 'Bahaya tinggi ∩ lahan gambut', khusus: 'dGambut' },
     { id: 'd_hutan', grup: 'dampak', nama: 'Bahaya tinggi ∩ kawasan hutan', khusus: 'dHutan' },
     { id: 'd_permukiman', grup: 'dampak', nama: 'Permukiman & fasilitas di zona bahaya tinggi', khusus: 'dPermukiman' },
