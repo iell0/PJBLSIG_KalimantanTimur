@@ -690,7 +690,7 @@
     if (L2.permukiman && L2.permukiman[idx]) dampak.push('permukiman');
     if (L2.terbakar && L2.terbakar[idx]) dampak.push('<b>area terbakar aktual</b>');
     const html = `<div class="popup"><div class="popup-judul">${z >= 0 ? KW.esc(S.namaZona[z]) : 'Sel grid'} <span class="popup-sub">${e.latlng.lat.toFixed(4)}°, ${e.latlng.lng.toFixed(4)}°</span></div>
-      <div class="popup-lencana" style="background:${k ? kc.warna[k - 1] : '#9ca3af'};color:${k === 3 ? '#1f2937' : '#fff'}">Bahaya: ${k ? kc.nama[k - 1] : 'tidak dihitung'} · indeks ${KW.angka(v, 2)}</div>
+      <div class="popup-lencana" style="background:${k ? kc.warna[k - 1] : '#9ca3af'};color:${k === 3 ? '#1f2937' : '#fff'}">Kerawanan: ${k ? kc.nama[k - 1] : 'tidak dihitung'} · indeks ${KW.angka(v, 2)}</div>
       <div class="popup-gulir"><table class="popup-tabel tiga"><tr><th>Parameter</th><td><b>Nilai</b></td><td class="skor"><b>Skor</b></td></tr>${baris}</table></div>
       <div class="popup-kaki">Titik api di sel ini (${S.filter.tahun.join('–')}): <b>${nSel}</b>${dampak.length ? '<br>Karakteristik: ' + dampak.join(', ') : ''}
       ${z >= 0 ? `<br><a href="#" class="tautan-zona" data-z="${z}">Lihat ringkasan ${KW.esc(S.namaZona[z])}</a>` : ''}</div></div>`;
