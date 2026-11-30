@@ -507,12 +507,11 @@
       <div class="kartu-grid">
         ${kartu('Luas bahaya tinggi', A(t.luasTinggi) + ' ha', A(100 * t.luasTinggi / S.hasil.luasStudiHa, 1) + '% wilayah studi', true)}
         ${kartu('Gambut pada bahaya tinggi', A(t.gambutTinggi) + ' ha', d.ada.gambut ? A(t.gambutTotal ? 100 * t.gambutTinggi / t.gambutTotal : NaN, 1) + '% dari ' + A(t.gambutTotal) + ' ha gambut' : 'Butuh peta gambut/KHG', d.ada.gambut)}
-        ${kartu('Kawasan hutan pada bahaya tinggi', A(t.hutanTinggi) + ' ha', 'rincian per fungsi di bawah', d.ada.hutan)}
+        ${kartu('Kawasan hutan pada bahaya tinggi', A(t.hutanTinggi) + ' ha', 'dari data kawasan hutan', d.ada.hutan)}
         ${kartu('Permukiman pada bahaya tinggi', A(t.permukimanTinggi) + ' ha', 'dari kelas tutupan lahan permukiman', d.ada.permukiman)}
         ${kartu('Fasilitas di zona bahaya tinggi', A(t.fasilitasTinggi) + ' titik', 'dari ' + A(t.fasilitasTotal) + ' fasilitas di wilayah studi', d.ada.fasilitas)}
         ${kartu('Penduduk di zona bahaya tinggi', A(t.pendudukTinggi) + ' jiwa', 'dari raster penduduk', d.ada.penduduk)}
             </div>`;
-            ${kartu('Kawasan hutan pada bahaya tinggi', A(t.hutanTinggi) + ' ha', 'dari data kawasan hutan', d.ada.hutan)}
     if (S.prioritas) {
       const pr = S.prioritas, lz = S.hasil.zonaKelas.luasZona;
       const urut = pr.peringkat.map((r, z) => ({ r, z })).sort((a, b) => (a.r || 99) - (b.r || 99));
