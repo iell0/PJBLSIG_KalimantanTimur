@@ -101,7 +101,7 @@
     { id: 'p_aksesibilitas', grup: 'parameter', nama: 'Aksesibilitas (jalan/sungai/permukiman)', slot: 'aksesibilitas', param: 'aksesibilitas', ramp: 'akses' },
     { id: 'p_kawasan_hutan', grup: 'parameter', nama: 'Kawasan hutan / konsesi', slot: 'kawasan_hutan', param: 'kawasan_hutan' },
     { id: 'p_kerapatan_input', grup: 'parameter', nama: 'Kerapatan titik api (masukan model)', slot: '_kerapatan', param: 'kerapatan', ramp: 'kerapatan', satuan: 'titik/km²' },
-    { id: 'p_fasilitas', grup: 'parameter', nama: 'Permukiman & fasilitas', slot: 'fasilitas', khusus: 'fasilitas' },
+    { id: 'p_fasilitas', grup: 'parameter', nama: 'Fasilitas', slot: 'fasilitas', khusus: 'fasilitas' },
     { id: 'p_hotspot', grup: 'parameter', nama: 'Titik api historis (VIIRS)', slot: 'hotspot', khusus: 'hotspot' },
     { id: 'm_kelas', grup: 'model', nama: 'Tingkat bahaya karhutla (5 kelas)', khusus: 'kelas' },
     { id: 'm_indeks', grup: 'model', nama: 'Indeks bahaya kontinu (1–5)', khusus: 'indeks' },
@@ -109,7 +109,7 @@
     { id: 'm_frp', grup: 'model', nama: 'Distribusi FRP (total per sel)', khusus: 'frp' },
     { id: 'd_gambut', grup: 'dampak', nama: 'Bahaya tinggi ∩ lahan gambut', khusus: 'dGambut' },
     { id: 'd_hutan', grup: 'dampak', nama: 'Bahaya tinggi ∩ kawasan hutan', khusus: 'dHutan' },
-    { id: 'd_permukiman', grup: 'dampak', nama: 'Permukiman & fasilitas di zona bahaya tinggi', khusus: 'dPermukiman' },
+    { id: 'd_permukiman', grup: 'dampak', nama: 'Fasilitas di zona bahaya tinggi', khusus: 'dPermukiman' },
     { id: 'd_prioritas', grup: 'dampak', nama: 'Prioritas mitigasi per kab/kota', khusus: 'dPrioritas' },
   ];
   LAPISAN.forEach(l => { l.aktif = false; l.opasitas = l.grup === 'dampak' ? 0.85 : 0.75; l.mode = 'nilai'; l.layer = null; l.kunci = ''; l.legenda = ''; });
