@@ -122,8 +122,8 @@ window.KARHUTLA_CONFIG = {
    * ------------------------------------------------------------------------- */
   model: {
     kelompok: [
-      {
-        id: 'cuaca', nama: 'Cuaca & kekeringan', bobot: 38.6,
+          {
+        id: 'cuaca', nama: 'Cuaca & kekeringan', bobot: 15.1,
         parameter: [
           { id: 'cuaca', nama: 'Parameter cuaca (KBDI/SPI/HTH/DC)', slot: 'cuaca', bobot: 1,
             aturan: { metode: 'otomatis', arah: 'naik' }, catatan: '[ASUMSI] arah naik: nilai indeks cuaca tinggi = lebih kering' },
@@ -133,54 +133,65 @@ window.KARHUTLA_CONFIG = {
         ]
       },
       {
-        id: 'lahan', nama: 'Tutupan lahan & fisik wilayah', bobot: 22.5,
+        id: 'lahan', nama: 'Tutupan lahan & fisik wilayah', bobot: 25.6,
         parameter: [
           { id: 'tutupan_lahan', nama: 'Tutupan lahan', slot: 'tutupan_lahan', bobot: 1,
             aturan: { metode: 'kategori', peta: { 1: 2, 2: 5, 3: 4, 4: 2, 5: 1 } },
             label: { 1: 'Badan Air', 2: 'Area Non Vegetasi', 3: 'Hutan', 4: 'Pertanian', 5: 'Non Hutan' },
             catatan: '[ASUMSI] skor per kelas, ganti sesuai tabel skor kelompok' },
-          { id: 'gambut', nama: 'Lahan gambut', slot: 'gambut', bobot: 1,
-            aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: 1, skorAda: 5 },
-            catatan: 'Atribut kedalaman/skor bila ada; bila tidak, ada gambut = 5, bukan gambut = 1 [ASUMSI]' },
-          { id: 'slope', nama: 'Kemiringan lereng', slot: 'slope', bobot: 1,
-            aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: null } },
-          { id: 'aksesibilitas', nama: 'Aksesibilitas', slot: 'aksesibilitas', bobot: 1,
-            aturan: { metode: 'otomatis', arah: 'turun' },
-            catatan: '[ASUMSI] nilai = jarak; makin dekat jalan/sungai/permukiman makin bahaya (Frigia, 2024 di proposal)' },
-          { id: 'kawasan_hutan', nama: 'Kawasan hutan / konsesi', slot: 'kawasan_hutan', bobot: 1,
-            aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: null, skorKategoriLain: 3,
-              // [ASUMSI] dipakai hanya bila atribut berupa teks fungsi kawasan; urutan pola menentukan
-              kataKunci: [
-                { pola: 'konservasi|suaka|taman nasional|cagar|\\bKSA\\b|\\bKPA\\b', skor: 2 },
-                { pola: 'lindung|\\bHL\\b', skor: 2 },
-                { pola: 'konversi|\\bHPK\\b', skor: 4 },
-                { pola: 'terbatas|\\bHPT\\b', skor: 3 },
-                { pola: 'produksi|\\bHP\\b', skor: 3 },
-                { pola: 'konsesi|HGU|IUPHHK|\\bHTI\\b|perkebunan|sawit', skor: 4 },
-                { pola: 'APL|penggunaan lain', skor: 4 }
-              ] },
-            catatan: '[ASUMSI] skor per fungsi kawasan; sesuaikan dengan tabel skor kelompok' }
+          // { id: 'gambut', nama: 'Lahan gambut', slot: 'gambut', bobot: 0.243,
+          //   aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: 1, skorAda: 5 },
+          //   catatan: 'Atribut kedalaman/skor bila ada; bila tidak, ada gambut = 5, bukan gambut = 1 [ASUMSI]' },
+          // { id: 'slope', nama: 'Kemiringan lereng', slot: 'slope', bobot: null,
+          //   aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: null } },
+          // { id: 'aksesibilitas', nama: 'Aksesibilitas', slot: 'aksesibilitas', bobot: 0.243,
+          //   aturan: { metode: 'otomatis', arah: 'turun' },
+          //   catatan: '[ASUMSI] nilai = jarak; makin dekat jalan/sungai/permukiman makin bahaya (Frigia, 2024 di proposal)' },
+          // { id: 'kawasan_hutan', nama: 'Kawasan hutan / konsesi', slot: 'kawasan_hutan', bobot: null,
+          //   aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: null, skorKategoriLain: 3,
+          //     // [ASUMSI] dipakai hanya bila atribut berupa teks fungsi kawasan; urutan pola menentukan
+          //     kataKunci: [
+          //       { pola: 'konservasi|suaka|taman nasional|cagar|\\bKSA\\b|\\bKPA\\b', skor: 2 },
+          //       { pola: 'lindung|\\bHL\\b', skor: 2 },
+          //       { pola: 'konversi|\\bHPK\\b', skor: 4 },
+          //       { pola: 'terbatas|\\bHPT\\b', skor: 3 },
+          //       { pola: 'produksi|\\bHP\\b', skor: 3 },
+          //       { pola: 'konsesi|HGU|IUPHHK|\\bHTI\\b|perkebunan|sawit', skor: 4 },
+          //       { pola: 'APL|penggunaan lain', skor: 4 }
+          //     ] },
+          //   catatan: '[ASUMSI] skor per fungsi kawasan; sesuaikan dengan tabel skor kelompok' }
         ]
       },
       {
-        id: 'riwayat', nama: 'Kerapatan titik api', bobot: 22.5,
-        parameter: [
-          { id: 'kerapatan', nama: 'Kerapatan titik api (KDE)', slot: '_kerapatan', bobot: 1,
-            aturan: { metode: 'kuantil', arah: 'naik' },
-            catatan: 'Dihitung dari hotspot periode pengembangan saja agar pengujian 2023–2025 independen' }
-        ]
+        id: 'gambut', nama: 'Lahan gambut', slot: 'gambut', bobot: 24.3,
+          aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: 1, skorAda: 5 },
+          catatan: 'Atribut kedalaman/skor bila ada; bila tidak, ada gambut = 5, bukan gambut = 1 [ASUMSI]' 
       },
       {
-        id: 'vegetasi', nama: 'Indeks vegetasi', bobot: 8.2,
+        id: 'aksesibilitas', nama: 'Aksesibilitas', slot: 'aksesibilitas', bobot: 16,
+          aturan: { metode: 'otomatis', arah: 'turun' },
+          catatan: '[ASUMSI] nilai = jarak; makin dekat jalan/sungai/permukiman makin bahaya (Frigia, 2024 di proposal)' 
+      },
+      
+      // {
+      //   id: 'riwayat', nama: 'Kerapatan titik api', bobot: 22.5,
+      //   parameter: [
+      //     { id: 'kerapatan', nama: 'Kerapatan titik api (KDE)', slot: '_kerapatan', bobot: 1,
+      //       aturan: { metode: 'kuantil', arah: 'naik' },
+      //       catatan: 'Dihitung dari hotspot periode pengembangan saja agar pengujian 2023–2025 independen' }
+      //   ]
+      // },
+      {
+        id: 'vegetasi', nama: 'Indeks vegetasi', bobot: 12.8,
         parameter: [
-          { id: 'ndvi', nama: 'NDVI', slot: 'ndvi', bobot: 1,
+          { id: 'ndvi', nama: 'NDVI', slot: 'ndvi', bobot: null,
             aturan: { metode: 'kuantil', arah: 'turun' }, catatan: '[ASUMSI] vegetasi jarang/kering = lebih bahaya' },
           { id: 'ndmi', nama: 'NDMI', slot: 'ndmi', bobot: 1,
             aturan: { metode: 'otomatis', arah: 'turun', skorDiLuar: null }, catatan: 'Kelembapan rendah = lebih bahaya' }
         ]
       },
       {
-        id: 'lst', nama: 'Suhu permukaan (LST)', bobot: 8.2,
+        id: 'lst', nama: 'Suhu permukaan (LST)', bobot: 6.2,
         parameter: [
           { id: 'lst', nama: 'LST siang', slot: 'lst', bobot: 1,
             aturan: { metode: 'ambang', arah: 'naik', batas: [20, 25, 30, 35] },
