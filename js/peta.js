@@ -90,7 +90,7 @@
 
   /* ---------------------------------------------- definisi layer */
   const LAPISAN = [
-    { id: 'p_cuaca', grup: 'parameter', nama: 'Cuaca & kekeringan (KBDI/SPI/HTH/DC)', slot: 'cuaca', param: 'cuaca', ramp: 'panas' },
+    { id: 'p_cuaca', grup: 'parameter', nama: 'Parameter Cuaca (KBDI/SPI/HTH/DC)', slot: 'cuaca', param: 'cuaca', ramp: 'panas' },
     { id: 'p_curah_hujan', grup: 'parameter', nama: 'Curah hujan', slot: 'curah_hujan', param: 'curah_hujan', ramp: 'hujan', satuan: 'mm' },
     { id: 'p_ndvi', grup: 'parameter', nama: 'NDVI', slot: 'ndvi', param: 'ndvi', ramp: 'vegetasi' },
     { id: 'p_ndmi', grup: 'parameter', nama: 'NDMI', slot: 'ndmi', param: 'ndmi', ramp: 'lembap' },
