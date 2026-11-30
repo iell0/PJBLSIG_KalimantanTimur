@@ -511,13 +511,8 @@
         ${kartu('Permukiman pada bahaya tinggi', A(t.permukimanTinggi) + ' ha', 'dari kelas tutupan lahan permukiman', d.ada.permukiman)}
         ${kartu('Fasilitas di zona bahaya tinggi', A(t.fasilitasTinggi) + ' titik', 'dari ' + A(t.fasilitasTotal) + ' fasilitas di wilayah studi', d.ada.fasilitas)}
         ${kartu('Penduduk di zona bahaya tinggi', A(t.pendudukTinggi) + ' jiwa', 'dari raster penduduk', d.ada.penduduk)}
-      </div>
-      <h4>Kejadian aktual (terpisah dari potensi)</h4>
-      <div class="kartu-grid">${kartu('Area bekas terbakar', A(t.terbakar) + ' ha', d.ada.terbakar ? A(t.terbakar ? 100 * t.terbakarTinggi / t.terbakar : NaN, 1) + '% berada di kelas bahaya tinggi · ' + A(t.terbakarGambut) + ' ha di gambut' : 'Unggah data area terbakar di tab Data', d.ada.terbakar)}</div>`;
-    if (d.ada.hutan && Object.keys(d.hutanPerKategori).length) {
-      html += `<h4>Kawasan hutan pada bahaya tinggi per fungsi/atribut</h4><table class="tabel kecil"><thead><tr><th>Kategori</th><th>Luas (ha)</th></tr></thead><tbody>
-        ${Object.entries(d.hutanPerKategori).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${E(k)}</td><td>${A(v)}</td></tr>`).join('')}</tbody></table>`;
-    }
+            </div>`;
+            ${kartu('Kawasan hutan pada bahaya tinggi', A(t.hutanTinggi) + ' ha', 'dari data kawasan hutan', d.ada.hutan)}
     if (S.prioritas) {
       const pr = S.prioritas, lz = S.hasil.zonaKelas.luasZona;
       const urut = pr.peringkat.map((r, z) => ({ r, z })).sort((a, b) => (a.r || 99) - (b.r || 99));
