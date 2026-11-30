@@ -83,7 +83,7 @@ window.KARHUTLA_CONFIG = {
     aksesibilitas:  { label: 'Aksesibilitas (jarak jalan)', jenis: 'raster', file: 'data/comp_jln_new.tif' },
     kawasan_hutan:  { label: 'Kawasan hutan', jenis: 'raster', file: 'data/3_hutan.tif', field: 'auto' },
     kerapatan_kde:  { label: 'Kerapatan titik api (file KDE)', jenis: 'raster', file: 'data/KDE_fix.tif' },
-    fasilitas:      { label: 'Fasilitas', jenis: 'vektor', file: 'data/Fasilitas.zip',field: 'auto' },
+    fasilitas:      { label: 'Fasilitas', jenis: 'vektor', file: 'data/Fasilitas.geojson', },
     penduduk:       { label: 'Jumlah penduduk per piksel (mis. WorldPop)', jenis: 'raster', file: 'data/Pop_compress_v2.tif', satuan: 'jiwa' },
     gambut_dampak:  { label: 'Sebaran gambut/KHG untuk analisis dampak (poligon)', jenis: 'vektor', file: 'data/gambut_dampak.zip', field: 'auto' },
     hutan_dampak:   { label: 'Kawasan hutan per fungsi untuk analisis dampak (poligon)', jenis: 'vektor', file: 'data/hutan_dampak.zip', field: 'auto' },
