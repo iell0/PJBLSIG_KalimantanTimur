@@ -87,7 +87,6 @@ window.KARHUTLA_CONFIG = {
     penduduk:       { label: 'Jumlah penduduk per piksel (mis. WorldPop)', jenis: 'raster', file: 'data/Pop_compress_v2.tif', satuan: 'jiwa' },
     gambut_dampak:  { label: 'Sebaran gambut/KHG untuk analisis dampak (poligon)', jenis: 'vektor', file: 'data/gambut_dampak.zip', field: 'auto' },
     hutan_dampak:   { label: 'Kawasan hutan per fungsi untuk analisis dampak (poligon)', jenis: 'vektor', file: 'data/hutan_dampak.zip', field: 'auto' },
-    model_poligon:  { label: 'Model bahaya versi poligon (lama)', jenis: 'vektor', file: 'data/model_bahaya_api.geojson' }
   },
 
   visualisasi: {
