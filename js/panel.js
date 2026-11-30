@@ -530,29 +530,8 @@
     } else {
       html += '<div class="catatan">Statistik per kab/kota membutuhkan batas administrasi yang berisi lebih dari satu kab/kota.</div>';
     }
-    // emisi
-    const E2 = S.emisi;
-    html += `<h4>Estimasi potensi emisi dari area terbakar</h4>
-      <div class="kotak-info">${E(KW.CFG.emisi.rumus)}. A = luas terbakar aktual (ha), MB·Cf = massa bahan bakar terbakar (t bahan kering/ha), Gef = faktor emisi (g/kg bahan kering).
-      Faktor emisi <b>tidak diisi bawaan</b>; masukkan dari IPCC 2006 Vol. 4 Bab 2 (Tabel 2.4–2.5) atau IPCC 2013 Wetlands Supplement (gambut) beserta rujukannya.</div>`;
-    if (!d.ada.terbakar) {
-      html += '<div class="status-validasi belum">Belum dapat dihitung: data area bekas terbakar belum tersedia. Peta bahaya menunjukkan potensi, sehingga tidak dipakai sebagai luas terbakar.</div>';
-    } else {
-      const aG = t.terbakarGambut, aM = t.terbakar - t.terbakarGambut;
-      const eG = C.emisiKebakaran(aG, Number(E2.gambut.mbcf), Number(E2.gambut.gef));
-      const eM = C.emisiKebakaran(aM, Number(E2.mineral.mbcf), Number(E2.mineral.gef));
-      html += `<table class="tabel kecil emisi"><thead><tr><th>Lahan</th><th>A (ha)</th><th>MB·Cf (t/ha)</th><th>Gef (g/kg)</th><th>Emisi (ton)</th></tr></thead><tbody>
-        <tr><td>Gambut</td><td>${A(aG)}</td><td><input type="number" step="any" id="em-g-mb" value="${E2.gambut.mbcf}"></td><td><input type="number" step="any" id="em-g-gef" value="${E2.gambut.gef}"></td><td>${eG === null ? '–' : A(eG)}</td></tr>
-        <tr><td>Tanah mineral</td><td>${A(aM)}</td><td><input type="number" step="any" id="em-m-mb" value="${E2.mineral.mbcf}"></td><td><input type="number" step="any" id="em-m-gef" value="${E2.mineral.gef}"></td><td>${eM === null ? '–' : A(eM)}</td></tr>
-        <tr><th colspan="4">Total ${E(E2.gas)}${(eG === null) !== (eM === null) ? ' <span class="ringan">(hanya baris yang faktor emisinya terisi)</span>' : ''}</th><th>${eG === null && eM === null ? '–' : A((eG || 0) + (eM || 0))}</th></tr></tbody></table>
-        <div class="baris-form"><label>Gas</label><select id="em-gas">${['CO₂', 'CH₄', 'CO', 'N₂O'].map(g => `<option ${E2.gas === g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
-        <div class="baris-form"><label>Rujukan faktor emisi</label><input type="text" id="em-rujukan" value="${E(E2.rujukan)}" placeholder="mis. IPCC 2006 Vol.4 Tabel 2.4–2.5"></div>`;
-    }
     box.innerHTML = html;
     box.querySelectorAll('a[data-z]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); KW.fokusZona(Number(a.dataset.z)); }));
-    const ikat = (id, obj, key) => { const el = $(id); if (el) el.addEventListener('change', () => { obj[key] = el.value; bangunPanelDampak(); }); };
-    ikat('em-g-mb', E2.gambut, 'mbcf'); ikat('em-g-gef', E2.gambut, 'gef'); ikat('em-m-mb', E2.mineral, 'mbcf'); ikat('em-m-gef', E2.mineral, 'gef');
-    ikat('em-gas', E2, 'gas'); ikat('em-rujukan', E2, 'rujukan');
     if (S.prioritas && siapGrafik()) {
       const lz = S.hasil.zonaKelas.luasZona;
       const urut = S.namaZona.map((n, z) => ({ n, z })).sort((a, b) => d.perZona[b.z].luasTinggi - d.perZona[a.z].luasTinggi);
