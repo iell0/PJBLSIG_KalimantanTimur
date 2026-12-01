@@ -163,14 +163,34 @@ window.KARHUTLA_CONFIG = {
         ]
       },
       {
-        id: 'gambut', nama: 'Lahan gambut', slot: 'gambut', bobot: 24.3,
-          aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: 1, skorAda: 5 },
-          catatan: 'Atribut kedalaman/skor bila ada; bila tidak, ada gambut = 5, bukan gambut = 1 [ASUMSI]' 
+        id: 'gambut',
+        nama: 'Lahan gambut',
+        bobot: 24.3,
+        parameter: [
+          {
+            id: 'gambut',
+            nama: 'Lahan gambut',
+            slot: 'gambut',
+            bobot: 1,
+            aturan: { metode: 'otomatis', arah: 'naik', skorDiLuar: 1, skorAda: 5 },
+            catatan: 'Atribut kedalaman/skor bila ada; bila tidak, ada gambut = 5, bukan gambut = 1 [ASUMSI]'
+          }
+        ] 
       },
       {
-        id: 'aksesibilitas', nama: 'Aksesibilitas', slot: 'aksesibilitas', bobot: 16,
-          aturan: { metode: 'otomatis', arah: 'turun' },
-          catatan: '[ASUMSI] nilai = jarak; makin dekat jalan/sungai/permukiman makin bahaya (Frigia, 2024 di proposal)' 
+        id: 'aksesibilitas',
+        nama: 'Aksesibilitas',
+        bobot: 16,
+        parameter: [
+          {
+            id: 'aksesibilitas',
+            nama: 'Aksesibilitas',
+            slot: 'aksesibilitas',
+            bobot: 1,
+            aturan: { metode: 'otomatis', arah: 'turun' },
+            catatan: '[ASUMSI] nilai = jarak; makin dekat jalan/sungai/permukiman makin bahaya (Frigia, 2024 di proposal)'
+          }
+        ] 
       },
       
       // {
