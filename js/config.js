@@ -136,7 +136,7 @@ window.KARHUTLA_CONFIG = {
         id: 'lahan', nama: 'Tutupan lahan & fisik wilayah', bobot: 25.6,
         parameter: [
           { id: 'tutupan_lahan', nama: 'Tutupan lahan', slot: 'tutupan_lahan', bobot: 1,
-            aturan: { metode: 'kategori', peta: { 1: 2, 2: 5, 3: 4, 4: 2, 5: 1 } },
+            aturan: { metode: 'langsung', peta: { 1: 2, 2: 5, 3: 4, 4: 2, 5: 1 } },
             label: { 1: 'Badan Air', 2: 'Area Non Vegetasi', 3: 'Hutan', 4: 'Pertanian', 5: 'Non Hutan' },
             catatan: '[ASUMSI] skor per kelas, ganti sesuai tabel skor kelompok' },
           // { id: 'gambut', nama: 'Lahan gambut', slot: 'gambut', bobot: 0.243,
